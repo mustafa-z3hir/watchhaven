@@ -1,7 +1,18 @@
-# WatchHaven — Anime & Topluluk Web Platformu
+# WatchHaven — Anime & Community Web Platform
 
-Modüler Vanilla JavaScript, CSS ve Firebase mimarisiyle geliştirilmiş anime keşif, izleme, canlı yayın, sohbet, klip editörü ve yönetim paneli uygulaması.
+A modular **Vanilla JavaScript** and **Firebase** web platform featuring anime discovery, episode player, live broadcast rooms, real-time community chat, clip editor, notifications, team profiles, and an admin management panel.
 
-## Kurulum
-1. `js/core/firebase-config.js` dosyasına kendi Firebase proje bilgilerinizi girin.
-2. Herhangi bir statik sunucu (örn. Live Server) ile `index.html` dosyasını açın.
+## Features
+- **Modular JS Architecture:** Clean separation under `js/core/` (Firebase, router, state) and `js/modules/` (auth, anime, player, live stream, chat, clips, notifications, admin).
+- **Rich UI Pages:** Discovery (`kesfet.html`), Anime Detail (`anime-detay.html`), Watch (`izle.html`), Live (`canli-yayin.html`), Community (`topluluk.html`), Chat (`sohbet.html`), Clips (`klip.html`), and Admin (`admin/panel.html`).
+- **Responsive Theme:** Custom dark theme (`watchhaven-theme.css`) and mobile layout (`mobile.css`).
+
+## Quick Start
+1. Add your Firebase project credentials in `js/core/firebase-config.js`.
+2. Serve the project with any static web server (e.g., VS Code Live Server or `npx serve .`) and open `index.html`.
+
+## Türkçe Özet
+Modüler Vanilla JavaScript, CSS3 ve Firebase ile geliştirilmiş anime keşif, izleme, canlı yayın, sohbet, klip editörü ve yönetim paneli uygulaması.
+
+## License
+MIT
