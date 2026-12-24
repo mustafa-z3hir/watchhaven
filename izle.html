@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İzle - WatchHaven</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/watchhaven-theme.css">
+    <link rel="stylesheet" href="css/player.css">
+</head>
+<body class="player-page">
+    <header class="player-header">
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+        <div class="anime-info-header">
+            <h1 id="animeTitle">Anime Adı</h1>
+            <span id="episodeInfo">Bölüm 1</span>
+        </div>
+        <div class="header-actions">
+            <button onclick="toggleLight()" id="lightBtn"><i class="fas fa-lightbulb"></i></button>
+            <button onclick="openSettings()"><i class="fas fa-cog"></i></button>
+        </div>
+    </header>
+
+    <main class="player-container">
+        <div class="video-wrapper" id="videoWrapper">
+            <video id="mainPlayer" playsinline></video>
+            
+            <div class="custom-controls">
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar">
+                        <div class="progress-fill" id="progressFill"></div>
+                        <div class="progress-handle" id="progressHandle"></div>
+                    </div>
+                </div>
+
+                <div class="controls-row">
+                    <div class="controls-left">
+                        <button class="control-btn" id="playBtn"><i class="fas fa-play"></i></button>
+                        <button class="control-btn" id="nextBtn"><i class="fas fa-step-forward"></i></button>
+                        <button class="control-btn" id="prevBtn"><i class="fas fa-step-backward"></i></button>
+                        <div class="volume-container">
+                            <button class="control-btn" id="muteBtn"><i class="fas fa-volume-up"></i></button>
+                            <div class="volume-slider" id="volumeSlider">
+                                <div class="volume-fill" id="volumeFill"></div>
+                            </div>
+                        </div>
+                        <span class="time-display" id="timeDisplay">00:00 / 00:00</span>
+                    </div>
+
+                    <div class="controls-right">
+                        <button class="control-btn" id="clipBtn" onclick="startClipMode()">
+                            <i class="fas fa-cut"></i> Klip Kes
+                        </button>
+                        <button class="control-btn" id="settingsBtn"><i class="fas fa-cog"></i></button>
+                        <button class="control-btn" id="fullscreenBtn"><i class="fas fa-expand"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="clip-editor hidden" id="clipEditor">
+                <div class="clip-timeline">
+                    <div class="clip-range" id="clipRange">
+                        <div class="clip-start" id="clipStart"></div>
+                        <div class="clip-end" id="clipEnd"></div>
+                    </div>
+                </div>
+                <div class="clip-controls">
+                    <button onclick="setClipStart()" id="setStartBtn">Başlangıç</button>
+                    <span id="clipDuration">00:00 - 00:00</span>
+                    <button onclick="setClipEnd()" id="setEndBtn">Bitiş</button>
+                </div>
+                <div class="clip-actions">
+                    <button onclick="previewClip()"><i class="fas fa-play"></i> Önizle</button>
+                    <button onclick="saveClip()" class="btn-primary"><i class="fas fa-save"></i> Kaydet</button>
+                    <button onclick="cancelClip()"><i class="fas fa-times"></i> İptal</button>
+                </div>
+            </div>
+        </div>
+
+        <aside class="player-sidebar">
+            <div class="episodes-section">
+                <h3>Bölümler</h3>
+                <div class="episodes-list" id="episodesList"></div>
+            </div>
+        </aside>
+    </main>
+
+    <footer class="player-footer">
+        <div class="anime-details">
+            <img id="animeCover" src="" alt="Cover">
+            <div class="details-text">
+                <h2 id="animeTitleFooter"></h2>
+                <p id="animeSynopsis"></p>
+            </div>
+        </div>
+        <div class="player-actions">
+            <button onclick="toggleFavorite()" id="favBtn"><i class="far fa-heart"></i> Favori</button>
+            <button onclick="shareAnime()"><i class="fas fa-share"></i> Paylaş</button>
+        </div>
+    </footer>
+
+    <script type="module" src="js/modules/player.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!-- index.html - Ana Akış -->
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>WatchHaven - Ana Akış</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/sosyal.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="social-layout">
+    <!-- Mobil Alt Nav -->
+    <nav class="mobile-nav">
+        <a href="index.html" class="active"><i class="fas fa-home"></i></a>
+        <a href="kesfet.html"><i class="fas fa-compass"></i></a>
+        <a href="#" onclick="openCreateModal()" class="create-btn"><i class="fas fa-plus"></i></a>
+        <a href="sohbet.html"><i class="fas fa-comment-dots"></i><span class="badge">3</span></a>
+        <a href="profil.html"><img src="avatar.jpg" class="nav-avatar"></a>
+    </nav>
+
+    <!-- Hikayeler (Story) -->
+    <section class="stories-container">
+        <div class="story add-story" onclick="openCamera()">
+            <div class="story-ring">
+                <img src="avatar.jpg">
+                <div class="add-icon"><i class="fas fa-plus"></i></div>
+            </div>
+            <span>Hikaye Ekle</span>
+        </div>
+        <!-- Dinamik hikayeler -->
+        <div id="storiesList" class="stories-list">
+            <div class="story">
+                <div class="story-ring has-story">
+                    <img src="team-logo.jpg">
+                </div>
+                <span>AnimeTeam</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ana Akış -->
+    <main class="feed-container" id="mainFeed">
+        <!-- Gönderi Kartı -->
+        <article class="post-card">
+            <!-- Header -->
+            <div class="post-header">
+                <div class="user-info">
+                    <img src="user-avatar.jpg" class="avatar">
+                    <div class="user-meta">
+                        <span class="username">anime_lover_99</span>
+                        <span class="location">Attack on Titan • S4E12</span>
+                    </div>
+                </div>
+                <button class="more-btn"><i class="fas fa-ellipsis-h"></i></button>
+            </div>
+
+            <!-- Medya (Video/Görsel) -->
+            <div class="post-media">
+                <video src="clip.mp4" poster="thumb.jpg" loop playsinline></video>
+                <div class="video-overlay">
+                    <button class="sound-toggle"><i class="fas fa-volume-mute"></i></button>
+                    <div class="clip-info">
+                        <span class="timestamp">12:45 - 13:20</span>
+                        <button onclick="watchFullEpisode()" class="watch-full">
+                            <i class="fas fa-play"></i> Bölümü İzle
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Etkileşimler -->
+            <div class="post-actions">
+                <div class="left-actions">
+                    <button class="action-btn like-btn" onclick="toggleLike(this)">
+                        <i class="far fa-heart"></i>
+                    </button>
+                    <button class="action-btn" onclick="openComments()">
+                        <i class="far fa-comment"></i>
+                    </button>
+                    <button class="action-btn" onclick="sharePost()">
+                        <i class="far fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="right-actions">
+                    <button class="action-btn" onclick="savePost()">
+                        <i class="far fa-bookmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Beğeni ve Bilgi -->
+            <div class="post-info">
+                <div class="likes-count">1,234 beğenme</div>
+                <div class="caption">
+                    <span class="username">anime_lover_99</span>
+                    Bu sahne çok iyiydi! 🔥🔥 <span class="hashtag">#AttackOnTitan</span> <span class="hashtag">#Anime</span>
+                </div>
+                <div class="comments-preview" onclick="openComments()">
+                    89 yorumun tümünü gör
+                </div>
+                <div class="post-time">2 saat önce</div>
+            </div>
+        </article>
+    </main>
+
+    <!-- Hikaye Görüntüleyici (Full Screen) -->
+    <div id="storyViewer" class="story-viewer hidden">
+        <div class="story-progress">
+            <div class="progress-bar" style="width: 0%"></div>
+        </div>
+        <img id="storyImage" src="" class="story-full">
+        <div class="story-overlay">
+            <div class="story-header">
+                <img src="" class="story-avatar">
+                <span class="story-username"></span>
+                <span class="story-time"></span>
+            </div>
+            <div class="story-footer">
+                <input type="text" placeholder="Mesaj gönder..." class="story-input">
+                <button class="story-send"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+        <button class="story-close" onclick="closeStory()"><i class="fas fa-times"></i></button>
+    </div>
+
+    <!-- Paylaşım Modal -->
+    <div id="shareModal" class="modal hidden">
+        <div class="modal-content share-sheet">
+            <h3>Paylaş</h3>
+            <div class="share-options">
+                <button onclick="shareTo('story')"><i class="fas fa-history"></i> Hikayene Ekle</button>
+                <button onclick="shareTo('dm')"><i class="fas fa-comment"></i> DM Gönder</button>
+                <button onclick="shareTo('copy')"><i class="fas fa-link"></i> Linki Kopyala</button>
+                <button onclick="shareTo('whatsapp')"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+                <button onclick="shareTo('twitter')"><i class="fab fa-twitter"></i> Twitter</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Yorumlar Drawer -->
+    <div id="commentsDrawer" class="drawer hidden">
+        <div class="drawer-header">
+            <div class="drag-handle"></div>
+            <h3>Yorumlar</h3>
+        </div>
+        <div class="comments-list" id="commentsList"></div>
+        <div class="comment-input-area">
+            <img src="avatar.jpg" class="avatar-small">
+            <input type="text" id="commentInput" placeholder="Yorum ekle...">
+            <button onclick="postComment()" class="send-btn">Paylaş</button>
+        </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/modules/sosyal.js"></script>
+</body>
+</html>

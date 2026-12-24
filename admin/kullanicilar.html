@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Kullanıcılar - WatchHaven</title>
+    <link rel="stylesheet" href="../css/watchhaven-theme.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-layout">
+    <aside class="admin-sidebar">
+        <div class="admin-logo">WatchHaven Admin</div>
+        <nav class="admin-nav">
+            <a href="panel.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+            <a href="icerik-yonetimi.html"><i class="fas fa-film"></i> İçerik</a>
+            <a href="kullanicilar.html" class="active"><i class="fas fa-users"></i> Kullanıcılar</a>
+            <a href="raporlar.html"><i class="fas fa-flag"></i> Raporlar</a>
+        </nav>
+    </aside>
+    
+    <main class="admin-main">
+        <header class="admin-header">
+            <h1>Kullanıcılar</h1>
+        </header>
+        
+        <div class="users-filters">
+            <input type="text" placeholder="Kullanıcı ara..." id="userSearch">
+            <select id="roleFilter">
+                <option value="all">Tümü</option>
+                <option value="user">Kullanıcı</option>
+                <option value="moderator">Moderatör</option>
+                <option value="admin">Admin</option>
+            </select>
+            <select id="statusFilter">
+                <option value="all">Tümü</option>
+                <option value="active">Aktif</option>
+                <option value="banned">Banlı</option>
+            </select>
+        </div>
+        
+        <div class="users-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Avatar</th>
+                        <th>Kullanıcı Adı</th>
+                        <th>Email</th>
+                        <th>Rol</th>
+                        <th>Kayıt Tarihi</th>
+                        <th>Durum</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTable"></tbody>
+            </table>
+        </div>
+    </main>
+    
+    <script type="module" src="../js/modules/admin.js"></script>
+</body>
+</html>

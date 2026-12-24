@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Detay - WatchHaven</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/watchhaven-theme.css">
+    <link rel="stylesheet" href="css/anime-detay.css">
+</head>
+<body>
+    <section class="anime-hero">
+        <div class="hero-backdrop" id="heroBackdrop"></div>
+        <div class="hero-content">
+            <div class="anime-poster">
+                <img id="animePoster" src="" alt="Poster">
+                <button class="play-main-btn" onclick="watchFirstEpisode()">
+                    <i class="fas fa-play"></i> İzlemeye Başla
+                </button>
+            </div>
+            <div class="anime-info">
+                <h1 id="animeTitle"></h1>
+                <div class="anime-meta">
+                    <span class="rating" id="animeRating"><i class="fas fa-star"></i> 8.5</span>
+                    <span class="year" id="animeYear">2024</span>
+                    <span class="status" id="animeStatus">Devam Ediyor</span>
+                </div>
+                <div class="anime-genres" id="animeGenres"></div>
+                <p class="synopsis" id="animeSynopsis"></p>
+                <div class="anime-actions">
+                    <button class="btn btn-primary" onclick="addToList('watching')">
+                        <i class="fas fa-play"></i> İzliyorum
+                    </button>
+                    <button class="btn btn-secondary" onclick="toggleFavorite()">
+                        <i class="far fa-heart"></i> Favori
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="episodes-section">
+        <h2>Bölümler</h2>
+        <div class="episodes-grid" id="episodesGrid"></div>
+    </section>
+
+    <nav class="mobile-nav">
+        <a href="index.html"><i class="fas fa-home"></i></a>
+        <a href="kesfet.html"><i class="fas fa-compass"></i></a>
+        <a href="#" onclick="openCreateModal()" class="create-btn"><i class="fas fa-plus"></i></a>
+        <a href="sohbet.html"><i class="fas fa-comment-dots"></i></a>
+        <a href="profil.html"><img src="assets/default-avatar.png" class="nav-avatar"></a>
+    </nav>
+
+    <script type="module" src="js/modules/anime-detay.js"></script>
+</body>
+</html>

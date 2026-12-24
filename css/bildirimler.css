@@ -1,0 +1,178 @@
+/* Bildirimler Sayfası */
+.notif-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    background: rgba(10, 10, 15, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    border-bottom: 1px solid var(--wh-border);
+}
+
+.notif-header h1 {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.notif-header button {
+    background: none;
+    border: none;
+    color: var(--wh-primary);
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+
+.notif-tabs {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    display: flex;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: var(--wh-bg-primary);
+    z-index: 99;
+    border-bottom: 1px solid var(--wh-border);
+}
+
+.notifications-list {
+    padding: 140px 1rem 100px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.notif-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--wh-bg-secondary);
+    border-radius: var(--wh-radius-lg);
+    margin-bottom: 0.75rem;
+    cursor: pointer;
+    transition: all var(--wh-transition-fast);
+    border: 1px solid transparent;
+}
+
+.notif-item:hover {
+    background: var(--wh-bg-tertiary);
+    border-color: var(--wh-border);
+}
+
+.notif-item.unread {
+    background: rgba(99, 102, 241, 0.1);
+    border-left: 3px solid var(--wh-primary);
+}
+
+.notif-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.notif-content {
+    flex: 1;
+}
+
+.notif-content p {
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    margin-bottom: 0.25rem;
+    color: var(--wh-text-primary);
+}
+
+.notif-content strong {
+    font-weight: 600;
+}
+
+.notif-time {
+    font-size: 0.75rem;
+    color: var(--wh-text-muted);
+}
+
+.notif-preview {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: var(--wh-radius-md);
+    flex-shrink: 0;
+}
+
+/* Empty State */
+.empty-notifications {
+    text-align: center;
+    padding: 3rem;
+    color: var(--wh-text-secondary);
+}
+
+.empty-notifications i {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    color: var(--wh-text-muted);
+}
+
+/* Mobile Nav */
+.mobile-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--wh-bg-secondary);
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 0;
+    border-top: 1px solid var(--wh-border);
+    z-index: 1000;
+}
+
+.mobile-nav a {
+    color: var(--wh-text-secondary);
+    font-size: 1.5rem;
+    position: relative;
+    text-decoration: none;
+}
+
+.mobile-nav a.active {
+    color: var(--wh-primary);
+}
+
+.create-btn {
+    background: var(--wh-primary);
+    color: white !important;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: -24px;
+    box-shadow: var(--wh-shadow-glow);
+}
+
+.nav-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--wh-secondary);
+    color: white;
+    font-size: 0.7rem;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

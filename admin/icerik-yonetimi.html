@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>İçerik Yönetimi - WatchHaven</title>
+    <link rel="stylesheet" href="../css/watchhaven-theme.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-layout">
+    <aside class="admin-sidebar">
+        <div class="admin-logo">WatchHaven Admin</div>
+        <nav class="admin-nav">
+            <a href="panel.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+            <a href="icerik-yonetimi.html" class="active"><i class="fas fa-film"></i> İçerik</a>
+            <a href="kullanicilar.html"><i class="fas fa-users"></i> Kullanıcılar</a>
+            <a href="raporlar.html"><i class="fas fa-flag"></i> Raporlar</a>
+        </nav>
+    </aside>
+    
+    <main class="admin-main">
+        <header class="admin-header">
+            <h1>İçerik Yönetimi</h1>
+            <button class="btn btn-primary" onclick="openAddAnime()">
+                <i class="fas fa-plus"></i> Anime Ekle
+            </button>
+        </header>
+        
+        <div class="content-tabs">
+            <button class="tab-btn active">Animeler</button>
+            <button class="tab-btn">Bölümler</button>
+            <button class="tab-btn">Klipler</button>
+            <button class="tab-btn">Yorumlar</button>
+        </div>
+        
+        <div class="content-search">
+            <input type="text" placeholder="Anime ara..." id="contentSearch">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+        
+        <div class="content-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Poster</th>
+                        <th>Başlık</th>
+                        <th>Durum</th>
+                        <th>Bölüm</th>
+                        <th>İzlenme</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody id="animeTable"></tbody>
+            </table>
+        </div>
+    </main>
+    
+    <!-- Anime Ekle Modal -->
+    <div id="addAnimeModal" class="modal hidden">
+        <div class="modal-content modal-lg">
+            <h2>Anime Ekle</h2>
+            <form id="addAnimeForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Başlık</label>
+                        <input type="text" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Yıl</label>
+                        <input type="number" name="year" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Synopsis</label>
+                    <textarea name="synopsis" rows="4"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Poster URL</label>
+                        <input type="url" name="coverImage">
+                    </div>
+                    <div class="form-group">
+                        <label>Stüdyo</label>
+                        <input type="text" name="studio">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Türler</label>
+                    <div class="genre-checkboxes">
+                        <!-- Dinamik doldurulacak -->
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Kaydet</button>
+            </form>
+        </div>
+    </div>
+    
+    <script type="module" src="../js/modules/admin.js"></script>
+</body>
+</html>

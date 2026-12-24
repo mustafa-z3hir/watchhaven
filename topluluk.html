@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Topluluk - WatchHaven</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/watchhaven-theme.css">
+    <link rel="stylesheet" href="css/topluluk.css">
+</head>
+<body>
+    <header class="community-header">
+        <h1>Topluluk</h1>
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Ekip veya kullanıcı ara..." id="communitySearch">
+        </div>
+        <button class="create-team-btn" onclick="openCreateTeamModal()">
+            <i class="fas fa-plus"></i> Ekip Kur
+        </button>
+    </header>
+
+    <div class="community-tabs">
+        <button class="tab-btn active" onclick="switchTab('teams')">Ekipler</button>
+        <button class="tab-btn" onclick="switchTab('users')">Kullanıcılar</button>
+        <button class="tab-btn" onclick="switchTab('trending')">Trend</button>
+        <button class="tab-btn" onclick="switchTab('events')">Etkinlikler</button>
+    </div>
+
+    <main class="community-content">
+        <!-- Ekipler Tab -->
+        <div class="tab-content active" id="teamsTab">
+            <div class="section-header">
+                <h2>Popüler Ekipler</h2>
+                <a href="#" class="view-all">Tümünü Gör</a>
+            </div>
+            
+            <div class="teams-grid" id="popularTeams">
+                <div class="team-card">
+                    <div class="team-banner"></div>
+                    <img src="assets/team1.png" alt="Team" class="team-avatar">
+                    <h3>Anime Fanatikleri</h3>
+                    <p>12.5K üye • 450 gönderi/gün</p>
+                    <button class="btn btn-primary" onclick="joinTeam('team1')">Katıl</button>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-banner" style="background: linear-gradient(135deg, #f59e0b, #ef4444);"></div>
+                    <img src="assets/team2.png" alt="Team" class="team-avatar">
+                    <h3>Shonen Aşıkları</h3>
+                    <p>8.2K üye • 320 gönderi/gün</p>
+                    <button class="btn btn-primary" onclick="joinTeam('team2')">Katıl</button>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-banner" style="background: linear-gradient(135deg, #10b981, #3b82f6);"></div>
+                    <img src="assets/team3.png" alt="Team" class="team-avatar">
+                    <h3>Slice of Life</h3>
+                    <p>5.1K üye • 180 gönderi/gün</p>
+                    <button class="btn btn-primary" onclick="joinTeam('team3')">Katıl</button>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h2>Yeni Ekipler</h2>
+            </div>
+            
+            <div class="teams-list" id="newTeams">
+                <div class="team-list-item">
+                    <img src="assets/team4.png" alt="Team">
+                    <div class="team-info">
+                        <h4>Isekai Severler</h4>
+                        <p>245 üye • Kuruluş: 2 gün önce</p>
+                    </div>
+                    <button class="btn btn-secondary" onclick="joinTeam('team4')">Katıl</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kullanıcılar Tab -->
+        <div class="tab-content" id="usersTab">
+            <div class="users-leaderboard">
+                <h2>En Aktif Kullanıcılar</h2>
+                <div class="leaderboard-list" id="activeUsers">
+                    <div class="leaderboard-item top-3">
+                        <span class="rank">1</span>
+                        <img src="assets/user1.jpg" alt="User">
+                        <div class="user-info">
+                            <h4>AnimeKral42</h4>
+                            <p>1.2K klip • 45K takipçi</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="followUser('user1')">Takip Et</button>
+                    </div>
+                    
+                    <div class="leaderboard-item top-3">
+                        <span class="rank">2</span>
+                        <img src="assets/user2.jpg" alt="User">
+                        <div class="user-info">
+                            <h4>MangaDelisi</h4>
+                            <p>890 klip • 32K takipçi</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="followUser('user2')">Takip Et</button>
+                    </div>
+
+                    <div class="leaderboard-item top-3">
+                        <span class="rank">3</span>
+                        <img src="assets/user3.jpg" alt="User">
+                        <div class="user-info">
+                            <h4>WaifuCollector</h4>
+                            <p>756 klip • 28K takipçi</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="followUser('user3')">Takip Et</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trend Tab -->
+        <div class="tab-content" id="trendingTab">
+            <div class="trending-topics">
+                <h2>Gündemdekiler</h2>
+                <div class="topics-list">
+                    <div class="topic-item">
+                        <span class="topic-rank">1</span>
+                        <div class="topic-info">
+                            <h4>#AttackOnTitanFinal</h4>
+                            <p>45.2K gönderi</p>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                    
+                    <div class="topic-item">
+                        <span class="topic-rank">2</span>
+                        <div class="topic-info">
+                            <h4>#JujutsuKaisen</h4>
+                            <p>38.9K gönderi</p>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+
+                    <div class="topic-item">
+                        <span class="topic-rank">3</span>
+                        <div class="topic-info">
+                            <h4>#AnimeÖnerileri</h4>
+                            <p>25.4K gönderi</p>
+                        </div>
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trending-clips">
+                <h2>Trend Klipler</h2>
+                <div class="clips-grid" id="trendingClips">
+                    <!-- Dinamik doldurulacak -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Etkinlikler Tab -->
+        <div class="tab-content" id="eventsTab">
+            <div class="events-calendar">
+                <h2>Yaklaşan Etkinlikler</h2>
+                <div class="events-timeline">
+                    <div class="event-card featured">
+                        <div class="event-date-badge">
+                            <span class="day">25</span>
+                            <span class="month">Aralık</span>
+                        </div>
+                        <div class="event-details">
+                            <span class="event-type">Watch Party</span>
+                            <h3>Attack on Titan Final Sezon Marathon</h3>
+                            <p><i class="fas fa-clock"></i> 20:00 - 23:00</p>
+                            <p><i class="fas fa-users"></i> 1,245 katılımcı</p>
+                            <button class="btn btn-primary" onclick="joinEvent('event1')">Katıl</button>
+                        </div>
+                    </div>
+
+                    <div class="event-card">
+                        <div class="event-date-badge">
+                            <span class="day">28</span>
+                            <span class="month">Aralık</span>
+                        </div>
+                        <div class="event-details">
+                            <span class="event-type">Yarışma</span>
+                            <h3>En İyi AMV Yarışması</h3>
+                            <p><i class="fas fa-trophy"></i> 5,000₺ ödül</p>
+                            <button class="btn btn-secondary" onclick="joinEvent('event2')">Detaylar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Ekip Kurma Modal -->
+    <div class="modal hidden" id="createTeamModal">
+        <div class="modal-content">
+            <h2>Yeni Ekip Kur</h2>
+            <form id="createTeamForm">
+                <div class="form-group">
+                    <label>Ekip Adı</label>
+                    <input type="text" name="teamName" required maxlength="50">
+                </div>
+                
+                <div class="form-group">
+                    <label>Kısa Açıklama</label>
+                    <input type="text" name="teamBio" required maxlength="100" placeholder="Ekip hakkında kısa bilgi">
+                </div>
+                
+                <div class="form-group">
+                    <label>Kategori</label>
+                    <select name="category" required>
+                        <option value="">Seçiniz</option>
+                        <option value="action">Action</option>
+                        <option value="romance">Romance</option>
+                        <option value="comedy">Comedy</option>
+                        <option value="drama">Drama</option>
+                        <option value="general">Genel</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Gizlilik</label>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="privacy" value="public" checked>
+                            Herkese Açık
+                        </label>
+                        <label>
+                            <input type="radio" name="privacy" value="private">
+                            Onay ile Katılım
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('createTeamModal')">İptal</button>
+                    <button type="submit" class="btn btn-primary">Ekip Kur</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <nav class="mobile-nav">
+        <a href="index.html"><i class="fas fa-home"></i></a>
+        <a href="kesfet.html"><i class="fas fa-compass"></i></a>
+        <a href="#" onclick="openCreateModal()" class="create-btn"><i class="fas fa-plus"></i></a>
+        <a href="sohbet.html"><i class="fas fa-comment-dots"></i></a>
+        <a href="profil.html"><img src="assets/default-avatar.png" class="nav-avatar"></a>
+    </nav>
+
+    <script type="module" src="js/modules/topluluk.js"></script>
+</body>
+</html>

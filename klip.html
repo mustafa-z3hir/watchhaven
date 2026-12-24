@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klip - WatchHaven</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/watchhaven-theme.css">
+    <link rel="stylesheet" href="css/klip.css">
+</head>
+<body class="clip-page">
+    <header class="clip-header">
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+        <div class="clip-info-header">
+            <img src="" alt="Creator" class="creator-avatar" id="creatorAvatar">
+            <div>
+                <h1 id="clipTitle">Klip Başlığı</h1>
+                <span id="creatorName">@kullanici</span>
+            </div>
+        </div>
+        <button class="more-btn" onclick="openClipMenu()"><i class="fas fa-ellipsis-v"></i></button>
+    </header>
+
+    <main class="clip-container">
+        <div class="video-container">
+            <video id="clipVideo" loop playsinline poster=""></video>
+            <div class="video-overlay" id="videoOverlay">
+                <button class="play-pause-btn" id="playPauseBtn"><i class="fas fa-play"></i></button>
+            </div>
+            
+            <!-- Progress Bar -->
+            <div class="clip-progress">
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="time-display">
+                    <span id="currentTime">00:00</span>
+                    <span id="totalTime">00:00</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="clip-details">
+            <div class="clip-description" id="clipDescription">
+                Klip açıklaması burada görünecek...
+            </div>
+            
+            <div class="clip-tags" id="clipTags">
+                <!-- Etiketler dinamik -->
+            </div>
+
+            <div class="anime-source">
+                <img src="" alt="Anime" id="animeThumbnail">
+                <div class="source-info">
+                    <span>Kaynak</span>
+                    <h4 id="animeTitle">Anime Adı</h4>
+                    <p>Bölüm <span id="episodeNumber">1</span></p>
+                </div>
+                <button class="btn btn-primary" onclick="watchFullEpisode()">
+                    <i class="fas fa-play"></i> Tamamını İzle
+                </button>
+            </div>
+        </div>
+
+        <div class="clip-actions-sidebar">
+            <button class="action-btn like" id="likeBtn" onclick="toggleClipLike()">
+                <i class="far fa-heart"></i>
+                <span id="likeCount">0</span>
+            </button>
+            
+            <button class="action-btn" onclick="openComments()">
+                <i class="far fa-comment"></i>
+                <span id="commentCount">0</span>
+            </button>
+            
+            <button class="action-btn" onclick="shareClip()">
+                <i class="fas fa-share"></i>
+                <span>Paylaş</span>
+            </button>
+            
+            <button class="action-btn" onclick="saveClip()">
+                <i class="far fa-bookmark"></i>
+                <span>Kaydet</span>
+            </button>
+            
+            <button class="action-btn" onclick="showReactions()">
+                <i class="far fa-smile"></i>
+                <span>Tepki</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- Yorumlar Drawer -->
+    <div class="comments-drawer hidden" id="commentsDrawer">
+        <div class="drawer-header">
+            <div class="drag-handle"></div>
+            <h3>Yorumlar <span id="commentsCountBadge">0</span></h3>
+            <button onclick="closeComments()"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div class="comments-list" id="commentsList">
+            <!-- Yorumlar dinamik -->
+        </div>
+        
+        <div class="comment-input-area">
+            <img src="assets/default-avatar.png" class="user-avatar-small" id="currentUserAvatar">
+            <div class="input-wrapper">
+                <input type="text" id="commentInput" placeholder="Yorum ekle...">
+                <button class="emoji-btn"><i class="far fa-smile"></i></button>
+            </div>
+            <button class="send-btn" onclick="postClipComment()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Tepkiler Modal -->
+    <div class="reactions-modal hidden" id="reactionsModal">
+        <div class="reactions-grid">
+            <button class="reaction-btn" onclick="sendReaction('❤️')">❤️</button>
+            <button class="reaction-btn" onclick="sendReaction('🔥')">🔥</button>
+            <button class="reaction-btn" onclick="sendReaction('👏')">👏</button>
+            <button class="reaction-btn" onclick="sendReaction('😂')">😂</button>
+            <button class="reaction-btn" onclick="sendReaction('😮')">😮</button>
+            <button class="reaction-btn" onclick="sendReaction('😢')">😢</button>
+            <button class="reaction-btn" onclick="sendReaction('🤔')">🤔</button>
+            <button class="reaction-btn" onclick="sendReaction('👍')">👍</button>
+        </div>
+    </div>
+
+    <!-- Clip Menu Modal -->
+    <div class="modal hidden" id="clipMenuModal">
+        <div class="modal-content menu-modal">
+            <button onclick="reportClip()"><i class="fas fa-flag"></i> Raporla</button>
+            <button onclick="copyLink()"><i class="fas fa-link"></i> Linki Kopyala</button>
+            <button onclick="embedClip()"><i class="fas fa-code"></i> Embed Kodu</button>
+            <button onclick="notInterested()"><i class="fas fa-eye-slash"></i> İlgi Alanım Değil</button>
+            <button class="danger" onclick="blockCreator()"><i class="fas fa-ban"></i> Kullanıcıyı Engelle</button>
+        </div>
+    </div>
+
+    <!-- Sonraki Klip Önerileri -->
+    <section class="next-clips">
+        <h3>Sonraki Klipler</h3>
+        <div class="clips-carousel" id="nextClips">
+            <!-- Dinamik doldurulacak -->
+        </div>
+    </section>
+
+    <nav class="mobile-nav">
+        <a href="index.html"><i class="fas fa-home"></i></a>
+        <a href="kesfet.html"><i class="fas fa-compass"></i></a>
+        <a href="#" onclick="openCreateModal()" class="create-btn"><i class="fas fa-plus"></i></a>
+        <a href="sohbet.html"><i class="fas fa-comment-dots"></i></a>
+        <a href="profil.html"><img src="assets/default-avatar.png" class="nav-avatar"></a>
+    </nav>
+
+    <script type="module" src="js/modules/klip-detay.js"></script>
+</body>
+</html>

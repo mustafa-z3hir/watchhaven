@@ -1,0 +1,345 @@
+/* Profil Sayfası */
+.profile-header {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.cover-image {
+    height: 200px;
+    background: linear-gradient(135deg, var(--wh-primary), var(--wh-secondary));
+    background-size: cover;
+    background-position: center;
+    border-radius: 0 0 var(--wh-radius-xl) var(--wh-radius-xl);
+}
+
+.profile-info {
+    padding: 0 5%;
+    margin-top: -60px;
+    position: relative;
+}
+
+.avatar-section {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--wh-bg-primary);
+    box-shadow: var(--wh-shadow-lg);
+}
+
+.edit-avatar {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 36px;
+    height: 36px;
+    background: var(--wh-primary);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--wh-shadow-md);
+}
+
+.profile-details {
+    text-align: center;
+}
+
+.profile-details h1 {
+    font-size: 1.75rem;
+    margin-bottom: 0.25rem;
+}
+
+#profileHandle {
+    color: var(--wh-text-secondary);
+    margin-bottom: 0.75rem;
+}
+
+#profileBio {
+    color: var(--wh-text-primary);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+.profile-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--wh-text-primary);
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: var(--wh-text-secondary);
+}
+
+.profile-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.profile-actions .btn {
+    flex: 1;
+    max-width: 150px;
+    justify-content: center;
+}
+
+/* Tabs */
+.profile-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0 5%;
+    border-bottom: 1px solid var(--wh-border);
+    margin-bottom: 1.5rem;
+}
+
+.profile-tabs .tab-btn {
+    padding: 1rem 1.5rem;
+    background: none;
+    border: none;
+    color: var(--wh-text-secondary);
+    cursor: pointer;
+    position: relative;
+    font-weight: 500;
+}
+
+.profile-tabs .tab-btn.active {
+    color: var(--wh-primary);
+}
+
+.profile-tabs .tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--wh-primary);
+}
+
+/* Content Grid */
+.profile-content {
+    padding: 0 5% 100px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+}
+
+.post-grid-item {
+    aspect-ratio: 1;
+    background: var(--wh-bg-secondary);
+    border-radius: var(--wh-radius-lg);
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+}
+
+.post-grid-item img,
+.post-grid-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--wh-transition-base);
+}
+
+.post-grid-item:hover img,
+.post-grid-item:hover video {
+    transform: scale(1.05);
+}
+
+.post-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    opacity: 0;
+    transition: opacity var(--wh-transition-fast);
+}
+
+.post-grid-item:hover .post-overlay {
+    opacity: 1;
+}
+
+.post-overlay span {
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+}
+
+/* Favorites Grid */
+.favorite-card {
+    background: var(--wh-bg-secondary);
+    border-radius: var(--wh-radius-lg);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all var(--wh-transition-base);
+    border: 1px solid var(--wh-border);
+}
+
+.favorite-card:hover {
+    border-color: var(--wh-primary);
+    transform: translateY(-3px);
+}
+
+.favorite-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.favorite-info {
+    padding: 1rem;
+}
+
+.favorite-info h3 {
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.favorite-info p {
+    font-size: 0.875rem;
+    color: var(--wh-text-secondary);
+}
+
+/* Watch History */
+.history-item {
+    display: flex;
+    gap: 1rem;
+    background: var(--wh-bg-secondary);
+    border-radius: var(--wh-radius-lg);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    cursor: pointer;
+    transition: all var(--wh-transition-fast);
+}
+
+.history-item:hover {
+    background: var(--wh-bg-tertiary);
+}
+
+.history-item img {
+    width: 160px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: var(--wh-radius-md);
+}
+
+.history-info {
+    flex: 1;
+}
+
+.history-info h4 {
+    margin-bottom: 0.25rem;
+}
+
+.history-info p {
+    font-size: 0.875rem;
+    color: var(--wh-text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.progress-bar {
+    height: 4px;
+    background: var(--wh-bg-elevated);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--wh-primary);
+    border-radius: 2px;
+}
+
+/* Clips Grid */
+.clip-card {
+    position: relative;
+    aspect-ratio: 9/16;
+    background: var(--wh-bg-secondary);
+    border-radius: var(--wh-radius-lg);
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.clip-card video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.clip-stats {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    color: white;
+    display: flex;
+    gap: 1rem;
+    font-size: 0.875rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .cover-image {
+        height: 150px;
+    }
+    
+    .profile-avatar {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .profile-stats {
+        gap: 1.5rem;
+    }
+    
+    .content-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+    }
+    
+    .history-item {
+        flex-direction: column;
+    }
+    
+    .history-item img {
+        width: 100%;
+        height: 160px;
+    }
+}

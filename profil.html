@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil - WatchHaven</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/watchhaven-theme.css">
+    <link rel="stylesheet" href="css/profil.css">
+</head>
+<body>
+    <header class="profile-header">
+        <div class="cover-image" id="coverImage"></div>
+        <div class="profile-info">
+            <div class="avatar-section">
+                <img id="profileAvatar" src="assets/default-avatar.png" class="profile-avatar">
+                <button class="edit-avatar" onclick="changeAvatar()"><i class="fas fa-camera"></i></button>
+            </div>
+            <div class="profile-details">
+                <h1 id="profileName">Kullanıcı Adı</h1>
+                <p id="profileHandle">@username</p>
+                <p id="profileBio">Anime sever 🎌</p>
+                <div class="profile-stats">
+                    <div class="stat">
+                        <span class="stat-number" id="followingCount">0</span>
+                        <span class="stat-label">Takip Edilen</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" id="followersCount">0</span>
+                        <span class="stat-label">Takipçi</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" id="likesCount">0</span>
+                        <span class="stat-label">Beğeni</span>
+                    </div>
+                </div>
+                <div class="profile-actions">
+                    <button class="btn btn-secondary" onclick="editProfile()">Düzenle</button>
+                    <button class="btn btn-primary" onclick="shareProfile()">Paylaş</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="profile-tabs">
+        <button class="tab-btn active" onclick="switchTab('posts')">Gönderiler</button>
+        <button class="tab-btn" onclick="switchTab('favorites')">Favoriler</button>
+        <button class="tab-btn" onclick="switchTab('history')">Geçmiş</button>
+        <button class="tab-btn" onclick="switchTab('clips')">Kliplerim</button>
+    </nav>
+
+    <main class="profile-content">
+        <div class="content-grid" id="postsGrid"></div>
+    </main>
+
+    <nav class="mobile-nav">
+        <a href="index.html"><i class="fas fa-home"></i></a>
+        <a href="kesfet.html"><i class="fas fa-compass"></i></a>
+        <a href="#" onclick="openCreateModal()" class="create-btn"><i class="fas fa-plus"></i></a>
+        <a href="sohbet.html"><i class="fas fa-comment-dots"></i></a>
+        <a href="profil.html" class="active"><img src="assets/default-avatar.png" class="nav-avatar"></a>
+    </nav>
+
+    <script type="module" src="js/modules/profil.js"></script>
+</body>
+</html>

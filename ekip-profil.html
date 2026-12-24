@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ekip Profili - WatchHaven</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/watchhaven-theme.css">
+    <link rel="stylesheet" href="css/ekip-profil.css">
+</head>
+<body>
+    <header class="team-header">
+        <div class="team-cover" id="teamCover"></div>
+        <div class="team-info">
+            <img src="assets/team-logo.png" alt="Team Logo" class="team-logo" id="teamLogo">
+            <div class="team-details">
+                <h1 id="teamName">Anime Fanatikleri</h1>
+                <p class="team-handle" id="teamHandle">@animefanatikleri</p>
+                <p class="team-bio" id="teamBio">En iyi anime içerikleri burada! 🎌</p>
+                
+                <div class="team-stats">
+                    <div class="stat">
+                        <span class="stat-value" id="memberCount">1.2K</span>
+                        <span class="stat-label">Üye</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="postCount">456</span>
+                        <span class="stat-label">Gönderi</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="followerCount">8.5K</span>
+                        <span class="stat-label">Takipçi</span>
+                    </div>
+                </div>
+
+                <div class="team-actions">
+                    <button class="btn btn-primary" onclick="joinTeam()" id="joinBtn">
+                        <i class="fas fa-user-plus"></i> Katıl
+                    </button>
+                    <button class="btn btn-secondary" onclick="shareTeam()">
+                        <i class="fas fa-share-alt"></i> Paylaş
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="team-tabs">
+        <button class="tab-btn active" onclick="switchTeamTab('posts')">Gönderiler</button>
+        <button class="tab-btn" onclick="switchTeamTab('members')">Üyeler</button>
+        <button class="tab-btn" onclick="switchTeamTab('about')">Hakkında</button>
+        <button class="tab-btn" onclick="switchTeamTab('events')">Etkinlikler</button>
+    </nav>
+
+    <main class="team-content" id="teamContent">
+        <!-- Posts Grid -->
+        <div class="posts-grid" id="postsGrid">
+            <div class="post-card">
+                <div class="post-header">
+                    <img src="assets/team-logo.png" class="post-avatar">
+                    <div>
+                        <strong>Anime Fanatikleri</strong>
+                        <span>2 saat önce</span>
+                    </div>
+                </div>
+                <div class="post-media">
+                    <img src="assets/sample-post.jpg" alt="Post">
+                </div>
+                <div class="post-actions">
+                    <button onclick="likePost(this)"><i class="far fa-heart"></i> 234</button>
+                    <button onclick="commentPost()"><i class="far fa-comment"></i> 45</button>
+                    <button onclick="sharePost()"><i class="fas fa-share"></i></button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Üyeler Paneli -->
+    <div class="members-section hidden" id="membersSection">
+        <div class="members-grid" id="membersGrid">
+            <div class="member-card">
+                <img src="assets/user1.jpg" alt="Member">
+                <h4>AnimeLover</h4>
+                <span>Kurucu</span>
+                <button onclick="viewProfile('user1')">Profil</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hakkında Paneli -->
+    <div class="about-section hidden" id="aboutSection">
+        <div class="about-card">
+            <h3>Ekip Hakkında</h3>
+            <p id="teamDescription">Anime Fanatikleri, 2020 yılında kurulmuş Türkiye'nin en büyük anime topluluğudur...</p>
+            
+            <h4>Kurallar</h4>
+            <ul id="teamRules">
+                <li>Saygılı olun</li>
+                <li>Spoiler vermeyin</li>
+                <li>Telif hakkı içermeyen paylaşımlar yapın</li>
+            </ul>
+
+            <h4>İletişim</h4>
+            <div class="contact-links">
+                <a href="#" class="contact-link"><i class="fab fa-discord"></i> Discord</a>
+                <a href="#" class="contact-link"><i class="fab fa-twitter"></i> Twitter</a>
+                <a href="#" class="contact-link"><i class="fab fa-instagram"></i> Instagram</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Etkinlikler Paneli -->
+    <div class="events-section hidden" id="eventsSection">
+        <div class="events-list" id="eventsList">
+            <div class="event-card">
+                <div class="event-date">
+                    <span class="day">15</span>
+                    <span class="month">Oca</span>
+                </div>
+                <div class="event-info">
+                    <h4>Attack on Titan Watch Party</h4>
+                    <p><i class="fas fa-clock"></i> 20:00</p>
+                    <p><i class="fas fa-users"></i> 45 katılımcı</p>
+                </div>
+                <button class="btn btn-primary" onclick="joinEvent('event1')">Katıl</button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="mobile-nav">
+        <a href="index.html"><i class="fas fa-home"></i></a>
+        <a href="kesfet.html"><i class="fas fa-compass"></i></a>
+        <a href="#" onclick="openCreateModal()" class="create-btn"><i class="fas fa-plus"></i></a>
+        <a href="sohbet.html"><i class="fas fa-comment-dots"></i></a>
+        <a href="profil.html"><img src="assets/default-avatar.png" class="nav-avatar"></a>
+    </nav>
+
+    <script type="module" src="js/modules/ekip.js"></script>
+</body>
+</html>

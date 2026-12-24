@@ -1,0 +1,123 @@
+<!-- sohbet.html -->
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <title>Mesajlar - WatchHaven</title>
+    <link rel="stylesheet" href="css/sohbet.css">
+</head>
+<body>
+    <div class="chat-layout">
+        <!-- Sol: Sohbet Listesi -->
+        <aside class="chat-sidebar">
+            <div class="chat-header">
+                <h2>Mesajlar</h2>
+                <button onclick="newMessage()"><i class="fas fa-edit"></i></button>
+            </div>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Ara..." id="chatSearch">
+            </div>
+            <div class="conversations-list" id="conversationsList">
+                <!-- Konuşma öğeleri -->
+                <div class="conversation-item unread" onclick="openChat('user123')">
+                    <img src="avatar.jpg" class="conv-avatar">
+                    <div class="conv-info">
+                        <div class="conv-header">
+                            <span class="conv-name">AnimeFan_42</span>
+                            <span class="conv-time">14:30</span>
+                        </div>
+                        <div class="conv-preview">
+                            <span class="conv-text">Bu bölümü izledin mi? 🔥</span>
+                            <span class="unread-count">2</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Sağ: Aktif Sohbet -->
+        <main class="chat-main" id="activeChat">
+            <!-- Boş state -->
+            <div class="empty-chat">
+                <i class="fas fa-comment-dots"></i>
+                <p>Bir sohbet seç veya yeni mesaj başlat</p>
+            </div>
+
+            <!-- Aktif sohbet (gizli başlangıçta) -->
+            <div class="active-conversation hidden" id="conversationView">
+                <div class="chat-nav">
+                    <button class="back-btn" onclick="closeChat()"><i class="fas fa-arrow-left"></i></button>
+                    <div class="chat-user-info" onclick="openProfile()">
+                        <img src="" id="chatUserAvatar">
+                        <div>
+                            <span id="chatUserName" class="chat-name"></span>
+                            <span id="chatUserStatus" class="chat-status">Çevrimiçi</span>
+                        </div>
+                    </div>
+                    <button onclick="openChatInfo()"><i class="fas fa-info-circle"></i></button>
+                </div>
+
+                <div class="messages-container" id="messagesContainer">
+                    <!-- Mesajlar buraya -->
+                    <div class="message-date">Bugün</div>
+                    
+                    <!-- Gelen mesaj -->
+                    <div class="message received">
+                        <div class="message-content">
+                            <p>Merhaba! Yeni çıkan animeyi izledin mi?</p>
+                            <span class="message-time">14:25</span>
+                        </div>
+                    </div>
+
+                    <!-- Anime paylaşım mesajı -->
+                    <div class="message received media">
+                        <div class="message-content">
+                            <div class="shared-anime">
+                                <img src="anime-cover.jpg">
+                                <div class="shared-info">
+                                    <span class="shared-title">Jujutsu Kaisen</span>
+                                    <span class="shared-ep">S2E5 • 12:45</span>
+                                    <button onclick="watchShared('anime123', 5, 765)" class="watch-btn">
+                                        <i class="fas fa-play"></i> İzle
+                                    </button>
+                                </div>
+                            </div>
+                            <span class="message-time">14:26</span>
+                        </div>
+                    </div>
+
+                    <!-- Giden mesaj -->
+                    <div class="message sent">
+                        <div class="message-content">
+                            <p>Henüz izlemedim, spoiler verme! 😅</p>
+                            <span class="message-time">14:28 <i class="fas fa-check-double seen"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mesaj input -->
+                <div class="message-input-area">
+                    <button class="attach-btn" onclick="openAttachMenu()">
+                        <i class="fas fa-plus-circle"></i>
+                    </button>
+                    <div class="input-wrapper">
+                        <input type="text" id="messageInput" placeholder="Mesaj yaz...">
+                        <button class="emoji-btn"><i class="far fa-smile"></i></button>
+                    </div>
+                    <button class="send-btn" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+
+                <!-- Ek menüsü -->
+                <div class="attach-menu hidden" id="attachMenu">
+                    <button onclick="shareAnime()"><i class="fas fa-film"></i> Anime Paylaş</button>
+                    <button onclick="shareClip()"><i class="fas fa-cut"></i> Klip Paylaş</button>
+                    <button onclick="shareList()"><i class="fas fa-list"></i> Liste Paylaş</button>
+                    <button onclick="openCamera()"><i class="fas fa-camera"></i> Fotoğraf Çek</button>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Keşfet - WatchHaven</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/watchhaven-theme.css">
+    <link rel="stylesheet" href="css/kesfet.css">
+</head>
+<body class="discover-page">
+    <header class="discover-header">
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Ara..." id="discoverSearch">
+        </div>
+    </header>
+
+    <div class="category-tabs" id="categoryTabs">
+        <button class="cat-btn active" data-cat="all">Sizin İçin</button>
+        <button class="cat-btn" data-cat="trending">Trend</button>
+        <button class="cat-btn" data-cat="clips">Klipler</button>
+        <button class="cat-btn" data-cat="new">Yeni</button>
+    </div>
+
+    <main class="discover-feed" id="discoverFeed">
+        <div class="discover-item" data-id="clip1">
+            <video src="" loop playsinline preload="metadata"></video>
+            <div class="discover-overlay">
+                <div class="discover-actions">
+                    <button class="action-btn like" onclick="toggleLike(this)">
+                        <i class="far fa-heart"></i>
+                        <span class="count">12.5K</span>
+                    </button>
+                    <button class="action-btn" onclick="openComments()">
+                        <i class="far fa-comment"></i>
+                    </button>
+                    <button class="action-btn" onclick="shareClip()">
+                        <i class="fas fa-share"></i>
+                    </button>
+                </div>
+                <div class="discover-info">
+                    <div class="user-info">
+                        <img src="" class="user-avatar">
+                        <span class="username">@animefan</span>
+                    </div>
+                    <p class="caption">Bu sahne 🔥 #AttackOnTitan</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <nav class="mobile-nav">
+        <a href="index.html"><i class="fas fa-home"></i></a>
+        <a href="kesfet.html" class="active"><i class="fas fa-compass"></i></a>
+        <a href="#" onclick="openCreateModal()" class="create-btn"><i class="fas fa-plus"></i></a>
+        <a href="sohbet.html"><i class="fas fa-comment-dots"></i></a>
+        <a href="profil.html"><img src="assets/default-avatar.png" class="nav-avatar"></a>
+    </nav>
+
+    <script type="module" src="js/modules/kesfet.js"></script>
+</body>
+</html>

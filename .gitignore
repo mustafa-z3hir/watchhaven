@@ -1,0 +1,7 @@
+.env
+*.log
+*.sql.bak
+backups/
+vendor/
+.DS_Store
+Thumbs.db
