@@ -1,5 +1,8 @@
 # WatchHaven — Anime & Community Web Platform
 
+[![Live Demo](https://img.shields.io/badge/LIVE%20DEMO-OPEN%20NOW-00D9FF?style=for-the-badge&logo=githubpages&logoColor=white)](https://mustafa-z3hir.github.io/watchhaven/)
+
+
 A modular **Vanilla JavaScript** and **Firebase** web platform featuring anime discovery, episode player, live broadcast rooms, real-time community chat, clip editor, notifications, team profiles, and an admin management panel.
 
 ## Features
