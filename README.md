@@ -19,3 +19,6 @@ Modüler Vanilla JavaScript, CSS3 ve Firebase ile geliştirilmiş anime keşif, 
 
 ## License
 MIT
+
+## Brand & Trademark Notice
+The source code is licensed under MIT, however the **WatchHaven** name, brand identity, and logos are proprietary to **Mustafa Işık** and may not be used in forks or derivative deployments without written permission.
