@@ -17,14 +17,20 @@ const firebaseConfig = {
 
 const isDemo = !firebaseConfig.apiKey || firebaseConfig.apiKey === "YOUR_API_KEY";
 
+const DEMO_USER = {
+    uid: "demo-user-01",
+    displayName: "anime_lover_99",
+    email: "demo@watchhaven.app",
+    photoURL: "assets/avatar.svg"
+};
+
 let auth, db, storage, analytics;
 
 if (isDemo) {
-    // Graceful offline Demo Mode for GitHub Pages preview (no invalid-api-key crash)
     auth = {
-        currentUser: null,
+        currentUser: DEMO_USER,
         onAuthStateChanged(cb) {
-            setTimeout(() => cb(null), 0);
+            setTimeout(() => cb(DEMO_USER), 0);
             return () => {};
         },
         signOut: async () => {}

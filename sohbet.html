@@ -1,123 +1,116 @@
-<!-- sohbet.html -->
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <title>Mesajlar - WatchHaven</title>
-    <link rel="stylesheet" href="css/sohbet.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mesajlar — WatchHaven</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #111113; color: #f4f4f0; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    .topbar { height: 56px; background: #18181b; border-bottom: 1px solid #27272a; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; }
+    .topbar a { color: #a1a1aa; text-decoration: none; font-size: 14px; font-weight: 600; }
+    .topbar a:hover { color: #ff5c35; }
+    .brand { font-weight: 800; color: #ff5c35; font-size: 17px; }
+    .wrap { flex: 1; display: grid; grid-template-columns: 300px 1fr; min-height: 0; }
+    .sidebar { background: #18181b; border-right: 1px solid #27272a; display: flex; flex-direction: column; }
+    .search { padding: 12px; border-bottom: 1px solid #27272a; }
+    .search input { width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid #3f3f46; background: #111113; color: #fff; font-size: 13.5px; outline: none; }
+    .chat-list { flex: 1; overflow-y: auto; }
+    .chat-item { display: flex; align-items: center; gap: 12px; padding: 14px 16px; cursor: pointer; border-bottom: 1px solid #232329; transition: .15s; }
+    .chat-item:hover, .chat-item.active { background: #23232a; }
+    .chat-item.active { border-left: 3px solid #ff5c35; }
+    .chat-item img { width: 42px; height: 42px; border-radius: 50%; }
+    .chat-meta { flex: 1; min-width: 0; }
+    .chat-name { font-weight: 700; font-size: 14px; display: flex; justify-content: space-between; }
+    .chat-name small { color: #71717a; font-weight: 500; }
+    .chat-prev { font-size: 12.5px; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 3px; }
+    .main { display: flex; flex-direction: column; min-height: 0; background: #111113; }
+    .chat-head { padding: 12px 20px; background: #18181b; border-bottom: 1px solid #27272a; display: flex; align-items: center; gap: 12px; }
+    .chat-head img { width: 38px; height: 38px; border-radius: 50%; }
+    .online { font-size: 12px; color: #22c55e; }
+    .messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    .msg { max-width: 70%; padding: 11px 15px; border-radius: 14px; font-size: 14px; line-height: 1.5; }
+    .msg.in { align-self: flex-start; background: #1f1f25; border: 1px solid #2e2e36; color: #f4f4f0; border-bottom-left-radius: 4px; }
+    .msg.out { align-self: flex-end; background: #ff5c35; color: #fff; border-bottom-right-radius: 4px; }
+    .msg small { display: block; font-size: 11px; opacity: .7; margin-top: 4px; text-align: right; }
+    .composer { padding: 14px 18px; background: #18181b; border-top: 1px solid #27272a; display: flex; gap: 10px; }
+    .composer input { flex: 1; padding: 11px 14px; border-radius: 10px; border: 1px solid #3f3f46; background: #111113; color: #fff; font-size: 14px; outline: none; }
+    .composer input:focus { border-color: #ff5c35; }
+    .composer button { padding: 0 18px; border: none; border-radius: 10px; background: #ff5c35; color: #fff; font-weight: 700; cursor: pointer; }
+    .composer button:hover { background: #e64a24; }
+    @media (max-width: 720px) { .wrap { grid-template-columns: 1fr; } .sidebar { display: none; } }
+  </style>
 </head>
 <body>
-    <div class="chat-layout">
-        <!-- Sol: Sohbet Listesi -->
-        <aside class="chat-sidebar">
-            <div class="chat-header">
-                <h2>Mesajlar</h2>
-                <button onclick="newMessage()"><i class="fas fa-edit"></i></button>
-            </div>
-            <div class="search-box">
-                <i class="fas fa-search"></i>
-                <input type="text" placeholder="Ara..." id="chatSearch">
-            </div>
-            <div class="conversations-list" id="conversationsList">
-                <!-- Konuşma öğeleri -->
-                <div class="conversation-item unread" onclick="openChat('user123')">
-                    <img src="assets/avatar.svg" class="conv-avatar">
-                    <div class="conv-info">
-                        <div class="conv-header">
-                            <span class="conv-name">AnimeFan_42</span>
-                            <span class="conv-time">14:30</span>
-                        </div>
-                        <div class="conv-preview">
-                            <span class="conv-text">Bu bölümü izledin mi? 🔥</span>
-                            <span class="unread-count">2</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </aside>
-
-        <!-- Sağ: Aktif Sohbet -->
-        <main class="chat-main" id="activeChat">
-            <!-- Boş state -->
-            <div class="empty-chat">
-                <i class="fas fa-comment-dots"></i>
-                <p>Bir sohbet seç veya yeni mesaj başlat</p>
-            </div>
-
-            <!-- Aktif sohbet (gizli başlangıçta) -->
-            <div class="active-conversation hidden" id="conversationView">
-                <div class="chat-nav">
-                    <button class="back-btn" onclick="closeChat()"><i class="fas fa-arrow-left"></i></button>
-                    <div class="chat-user-info" onclick="openProfile()">
-                        <img src="assets/avatar.svg" id="chatUserAvatar">
-                        <div>
-                            <span id="chatUserName" class="chat-name"></span>
-                            <span id="chatUserStatus" class="chat-status">Çevrimiçi</span>
-                        </div>
-                    </div>
-                    <button onclick="openChatInfo()"><i class="fas fa-info-circle"></i></button>
-                </div>
-
-                <div class="messages-container" id="messagesContainer">
-                    <!-- Mesajlar buraya -->
-                    <div class="message-date">Bugün</div>
-                    
-                    <!-- Gelen mesaj -->
-                    <div class="message received">
-                        <div class="message-content">
-                            <p>Merhaba! Yeni çıkan animeyi izledin mi?</p>
-                            <span class="message-time">14:25</span>
-                        </div>
-                    </div>
-
-                    <!-- Anime paylaşım mesajı -->
-                    <div class="message received media">
-                        <div class="message-content">
-                            <div class="shared-anime">
-                                <img src="assets/cover.svg">
-                                <div class="shared-info">
-                                    <span class="shared-title">Jujutsu Kaisen</span>
-                                    <span class="shared-ep">S2E5 • 12:45</span>
-                                    <button onclick="watchShared('anime123', 5, 765)" class="watch-btn">
-                                        <i class="fas fa-play"></i> İzle
-                                    </button>
-                                </div>
-                            </div>
-                            <span class="message-time">14:26</span>
-                        </div>
-                    </div>
-
-                    <!-- Giden mesaj -->
-                    <div class="message sent">
-                        <div class="message-content">
-                            <p>Henüz izlemedim, spoiler verme! 😅</p>
-                            <span class="message-time">14:28 <i class="fas fa-check-double seen"></i></span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Mesaj input -->
-                <div class="message-input-area">
-                    <button class="attach-btn" onclick="openAttachMenu()">
-                        <i class="fas fa-plus-circle"></i>
-                    </button>
-                    <div class="input-wrapper">
-                        <input type="text" id="messageInput" placeholder="Mesaj yaz...">
-                        <button class="emoji-btn"><i class="far fa-smile"></i></button>
-                    </div>
-                    <button class="send-btn" onclick="sendMessage()">
-                        <i class="fas fa-paper-plane"></i>
-                    </button>
-                </div>
-
-                <!-- Ek menüsü -->
-                <div class="attach-menu hidden" id="attachMenu">
-                    <button onclick="shareAnime()"><i class="fas fa-film"></i> Anime Paylaş</button>
-                    <button onclick="shareClip()"><i class="fas fa-cut"></i> Klip Paylaş</button>
-                    <button onclick="shareList()"><i class="fas fa-list"></i> Liste Paylaş</button>
-                    <button onclick="openCamera()"><i class="fas fa-camera"></i> Fotoğraf Çek</button>
-                </div>
-            </div>
-        </main>
+  <header class="topbar">
+    <span class="brand"><i class="fas fa-comment-dots"></i> WatchHaven Mesajlar</span>
+    <div style="display:flex;gap:16px">
+      <a href="index.html"><i class="fas fa-home"></i> Akış</a>
+      <a href="kesfet.html"><i class="fas fa-compass"></i> Keşfet</a>
+      <a href="profil.html"><i class="fas fa-user"></i> Profil</a>
     </div>
+  </header>
+  <div class="wrap">
+    <aside class="sidebar">
+      <div class="search"><input type="text" placeholder="Sohbet ara..."></div>
+      <div class="chat-list">
+        <div class="chat-item active" onclick="loadChat('AnimeFan_42', this)">
+          <img src="assets/avatar.svg" alt="AnimeFan_42">
+          <div class="chat-meta">
+            <div class="chat-name"><span>AnimeFan_42</span><small>14:30</small></div>
+            <div class="chat-prev">Yeni bölümü izledin mi? 🔥</div>
+          </div>
+        </div>
+        <div class="chat-item" onclick="loadChat('FansubEkibi', this)">
+          <img src="assets/team.svg" alt="FansubEkibi">
+          <div class="chat-meta">
+            <div class="chat-name"><span>FansubEkibi</span><small>12:15</small></div>
+            <div class="chat-prev">Altyazı kontrolü tamamlandı!</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="chat-head">
+        <img src="assets/avatar.svg" id="activeAvatar" alt="User">
+        <div>
+          <div style="font-weight:700" id="activeName">AnimeFan_42</div>
+          <div class="online">● Çevrimiçi</div>
+        </div>
+      </div>
+      <div class="messages" id="msgList">
+        <div class="msg in">Merhaba! Yeni çıkan Jujutsu Kaisen bölümünü izledin mi? <small>14:25</small></div>
+        <div class="msg out">Henüz izlemedim, spoiler verme! 😅 <small>14:28</small></div>
+        <div class="msg in">Tamam susuyorum, akşam birlikte izleriz 🔥 <small>14:30</small></div>
+      </div>
+      <form class="composer" onsubmit="sendMsg(event)">
+        <input id="msgInput" type="text" placeholder="Mesaj yaz..." autocomplete="off">
+        <button type="submit"><i class="fas fa-paper-plane"></i> Gönder</button>
+      </form>
+    </main>
+  </div>
+  <script>
+    function loadChat(name, el) {
+      document.querySelectorAll('.chat-item').forEach(i => i.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('activeName').textContent = name;
+      document.getElementById('activeAvatar').src = name === 'FansubEkibi' ? 'assets/team.svg' : 'assets/avatar.svg';
+    }
+    function sendMsg(e) {
+      e.preventDefault();
+      const inp = document.getElementById('msgInput');
+      const val = inp.value.trim();
+      if (!val) return;
+      const div = document.createElement('div');
+      div.className = 'msg out';
+      const now = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+      div.innerHTML = val.replace(/</g, '&lt;') + `<small>${now}</small>`;
+      const list = document.getElementById('msgList');
+      list.appendChild(div);
+      list.scrollTop = list.scrollHeight;
+      inp.value = '';
+    }
+  </script>
 </body>
 </html>
