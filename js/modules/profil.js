@@ -15,7 +15,7 @@ class Profile {
 
     async init() {
         if (!this.userId) {
-            window.location.href = 'giris.html';
+            // demo mode: stay on page;
             return;
         }
 

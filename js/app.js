@@ -180,7 +180,7 @@ class App {
     // Global yardımcı fonksiyonlar
     logout() {
         auth.signOut().then(() => {
-            window.location.href = 'giris.html';
+            // demo mode: stay on page;
         });
     }
 

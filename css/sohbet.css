@@ -417,3 +417,6 @@
         display: block;
     }
 }
+/* Charcoal Theme Override */
+body{background:#111113 !important;color:#f4f4f0 !important;font-family:'Segoe UI',system-ui,sans-serif}
+.chat-sidebar,.chat-list,.chat-main,.chat-header{background:#18181b !important;color:#f4f4f0 !important;border-color:#27272a !important}
