@@ -15,8 +15,29 @@ const firebaseConfig = {
     measurementId: "G-XXXXXXXXXX"
 };
 
-const app = initializeApp(firebaseConfig);
-export const auth = getAuth(app);
-export const db = getFirestore(app);
-export const storage = getStorage(app);
-export const analytics = getAnalytics(app);
+const isDemo = !firebaseConfig.apiKey || firebaseConfig.apiKey === "YOUR_API_KEY";
+
+let auth, db, storage, analytics;
+
+if (isDemo) {
+    // Graceful offline Demo Mode for GitHub Pages preview (no invalid-api-key crash)
+    auth = {
+        currentUser: null,
+        onAuthStateChanged(cb) {
+            setTimeout(() => cb(null), 0);
+            return () => {};
+        },
+        signOut: async () => {}
+    };
+    db = null;
+    storage = null;
+    analytics = null;
+} else {
+    const app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    db = getFirestore(app);
+    storage = getStorage(app);
+    analytics = getAnalytics(app);
+}
+
+export { auth, db, storage, analytics, isDemo };
