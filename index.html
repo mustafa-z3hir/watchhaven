@@ -16,14 +16,14 @@
         <a href="kesfet.html"><i class="fas fa-compass"></i></a>
         <a href="#" onclick="openCreateModal()" class="create-btn"><i class="fas fa-plus"></i></a>
         <a href="sohbet.html"><i class="fas fa-comment-dots"></i><span class="badge">3</span></a>
-        <a href="profil.html"><img src="avatar.jpg" class="nav-avatar"></a>
+        <a href="profil.html"><img src="assets/avatar.svg" class="nav-avatar"></a>
     </nav>
 
     <!-- Hikayeler (Story) -->
     <section class="stories-container">
         <div class="story add-story" onclick="openCamera()">
             <div class="story-ring">
-                <img src="avatar.jpg">
+                <img src="assets/avatar.svg">
                 <div class="add-icon"><i class="fas fa-plus"></i></div>
             </div>
             <span>Hikaye Ekle</span>
@@ -32,7 +32,7 @@
         <div id="storiesList" class="stories-list">
             <div class="story">
                 <div class="story-ring has-story">
-                    <img src="team-logo.jpg">
+                    <img src="assets/team.svg">
                 </div>
                 <span>AnimeTeam</span>
             </div>
@@ -46,7 +46,7 @@
             <!-- Header -->
             <div class="post-header">
                 <div class="user-info">
-                    <img src="user-avatar.jpg" class="avatar">
+                    <img src="assets/avatar.svg" class="avatar">
                     <div class="user-meta">
                         <span class="username">anime_lover_99</span>
                         <span class="location">Attack on Titan • S4E12</span>
@@ -57,7 +57,7 @@
 
             <!-- Medya (Video/Görsel) -->
             <div class="post-media">
-                <video src="clip.mp4" poster="thumb.jpg" loop playsinline></video>
+                <video src="clip.mp4" poster="assets/cover.svg" loop playsinline></video>
                 <div class="video-overlay">
                     <button class="sound-toggle"><i class="fas fa-volume-mute"></i></button>
                     <div class="clip-info">
@@ -146,7 +146,7 @@
         </div>
         <div class="comments-list" id="commentsList"></div>
         <div class="comment-input-area">
-            <img src="avatar.jpg" class="avatar-small">
+            <img src="assets/avatar.svg" class="avatar-small">
             <input type="text" id="commentInput" placeholder="Yorum ekle...">
             <button onclick="postComment()" class="send-btn">Paylaş</button>
         </div>
